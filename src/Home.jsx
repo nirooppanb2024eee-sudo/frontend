@@ -2,23 +2,23 @@ import React from 'react';
 
 function Home({ products, addToCart }) {
   return (
-    <div style={{ padding: '20px' }}>
+    <main className="container">
       <h2>🛍️ Available Products</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '20px' }}>
+      <div className="product-grid">
         {products.map(product => (
-          <div key={product._id} style={{ border: '1px solid #ddd', padding: '15px', borderRadius: '8px', textAlign: 'center' }}>
-            <img src={product.image} alt={product.name} style={{ width: '100%', height: '150px', objectFit: 'cover' }} />
-            <h3>{product.name}</h3>
-            <p>${product.price}</p>
+          <div key={product._id} className="product-card">
+            <img src={product.image} alt={product.name} className="product-image" />
+            <h3 className="product-title">{product.name}</h3>
+            <p className="product-price">${product.price}</p>
             <button 
               onClick={() => addToCart(product)}
-              style={{ background: 'black', color: 'white', padding: '10px', width: '100%', border: 'none', cursor: 'pointer' }}>
+              className="btn btn-primary">
               Add to Cart 🛒
             </button>
           </div>
         ))}
       </div>
-    </div>
+    </main>
   );
 }
 

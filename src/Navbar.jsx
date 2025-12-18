@@ -1,17 +1,28 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-function Navbar({ cartCount }) {
+function Navbar({ cartCount = 0, user = null, handleLogout = () => {} }) {
   return (
-    <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '20px', background: '#f9f9f9', color: '#213547' }}>
-      <h1 style={{ margin: 0 }}>CollegeStore</h1>
-      <div>
-        <Link to="/" style={{ color: '#213547', marginRight: '20px', textDecoration: 'none' }}>Home</Link>
-        <Link to="/cart" style={{ color: '#213547', textDecoration: 'none' }}>
-          Cart 🛒 ({cartCount})
-        </Link>
-      </div>
-    </nav>
+    <header className="container">
+      <nav className="site-nav">
+        <h1 className="nav-title">CollegeStore</h1>
+        <div className="nav-links">
+          <Link to="/store">Store</Link>
+          <Link to="/cart">Cart 🛒 ({cartCount})</Link>
+          {user ? (
+            <>
+              <span style={{ color: 'var(--accent)', marginLeft: 12, marginRight: 12 }}>Hi, {user.name}!</span>
+              <button className="btn btn-ghost" onClick={handleLogout}>Logout</button>
+            </>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/register">Register</Link>
+            </>
+          )}
+        </div>
+      </nav>
+    </header>
   );
 }
 

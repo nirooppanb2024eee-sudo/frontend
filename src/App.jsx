@@ -45,30 +45,12 @@ function App() {
 
   return (
     <BrowserRouter>
-      <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '20px', background: '#f9f9f9', color: '#213547' }}>
-        <h1 style={{ margin: 0 }}>CollegeStore</h1>
-        <div>
-        <Link to="/" style={{ color: '#213547', marginRight: '20px', textDecoration: 'none' }}>Home</Link>
-        <Link to="/cart" style={{ color: '#213547', marginRight: '20px', textDecoration: 'none' }}>Cart ({cart.length})</Link>
-            
-        {user ? (
-          <>
-            <span style={{ color: '#ff8c00', marginRight: '15px' }}>Hi, {user.name}!</span>
-            <button onClick={handleLogout} style={{ background: 'red', color: 'white', border: 'none', cursor: 'pointer' }}>Logout</button>
-          </>
-        ) : (
-          <>
-            <Link to="/login" style={{ color: '#213547', marginRight: '10px' }}>Login</Link>
-            <Link to="/register" style={{ color: '#213547' }}>Register</Link>
-          </>
-        )}
-        </div>
-      </nav>
+      <Navbar cartCount={cart.length} user={user} handleLogout={handleLogout} />
 
       <Routes>
         {/* We pass addToCart here 👇. If it's missing above, the app crashes. */}
         <Route path="/" element={<Login setUser={setUser} />}/>
-        <Route path="/store" element={<Home products={products}addToCart={addToCart}/>}/>
+        <Route path="/store" element={<Home products={products} addToCart={addToCart}/>}/>
         <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} />} />
         <Route path="/login" element={<Login setUser={setUser} />} />
         <Route path="/register" element={<Register />} />
